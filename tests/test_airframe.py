@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 import tempfile
@@ -409,6 +410,41 @@ class DocsSiteTests(unittest.TestCase):
         docs_item = next(it for it in registry["items"] if it["name"] == "airframe-docs")
         self.assertEqual({f["path"] for f in docs_item["files"]},
                          {"theme/airframe-docs.css", "theme/airframe-suite.html", "theme/airframe-footer.html"})
+
+    def test_theme_v19_leftovers_ship_in_the_theme(self):
+        css = (self.THEME / "airframe-docs.css").read_text()
+        # previous / next titles wrap whole; a name in a first column is never cut; af-tools closes up to a heading
+        self.assertRegex(css, r"\.md-footer__title \{[^}]*white-space: normal;")
+        self.assertIn(".md-typeset table:not([class]) td:first-child code { word-break: normal; overflow-wrap: normal; }", css)
+        self.assertIn("+ :is(.af-actions, .af-tiles, .af-tools, .af-steps, .af-phases, .af-next) { margin-top: 0; }", css)
+        # the scrolling figure and the Mermaid frame are phone rules; the hint runs only where scroll timelines exist
+        self.assertIn("@media (max-width: 599px) {\n  .md-typeset figure.af-figure--scroll { display: grid;", css)
+        self.assertIn(".md-typeset div.mermaid { display: grid; grid-template-columns: minmax(var(--af-diagram-min, 28rem), 1fr);", css)
+        self.assertIn("@supports (animation-timeline: scroll(self inline))", css)
+        # a static tile is not a control
+        self.assertIn(".af-tool:where(a, button):hover", css)
+        self.assertNotIn("\n.af-tool:hover", css)
+        # print takes the Day values, whatever theme is on screen
+        tokens = (self.THEME / "airframe.css").read_text()
+        printed = tokens[tokens.index("@media print {"):].split("\n}\n")[0]
+        day = tokens[tokens.index('[data-theme="light"],\n[data-md-color-scheme="default"] {'):].split("}")[0]
+        self.assertIn('[data-md-color-scheme="slate"] {', printed)
+        for decl in re.findall(r"--af-[a-z0-9-]+: [^;]+;", day):
+            self.assertIn(decl, printed)
+
+    def test_gallery_index_is_a_grid_of_cards_with_thumbnails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            af.gallery(Path(tmp) / "gallery")
+            index = (Path(tmp) / "gallery" / "index.html").read_text()
+            self.assertIn('<img src="thumbs/Status.png"', index)
+            self.assertIn('<img src="thumbs/Status-day.png"', index)
+            self.assertTrue((Path(tmp) / "gallery" / "thumbs" / "Status.png").exists())
+            self.assertEqual(af.color_literals(af.GALLERY_CSS), [])
+
+    def test_icon_count_is_checked_against_the_set(self):
+        n = len(json.loads((af.SRC / "icons" / "icons.json").read_text()))
+        self.assertIn(f"{n} glyphs", (af.SRC / "components" / "Icons" / "preview.html").read_text())
+        self.assertEqual(af.ICON_COUNT.findall("55 glyphs, 57 icons and 3 stroke glyphs"), ["55", "57", "3"])
 
     def test_one_footer_for_every_site(self):
         footer = (self.THEME / "airframe-footer.html").read_text()

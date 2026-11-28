@@ -4,7 +4,7 @@
 
 What `airframe-docs.css` does to a docs page on its own, and the page patterns an author adds from Markdown.
 
-Every pattern on this page is live and ships in that one file, so it looks the same on every site at the same `theme-vN`. [The docs sites](index.md#the-docs-sites) has the wiring in full.
+Every pattern here is live. [The docs sites](index.md#the-docs-sites) has the wiring in full.
 
 ## Wire a site
 
@@ -22,10 +22,14 @@ The patterns need two Markdown extensions, `attr_list` and `md_in_html`.
 - **Type.** One scale: the title, `##` with a rule above it, `###` in the body face, and labels below that.
 - **Lede.** The first paragraph under the title. An `af-eyebrow` span above the title names the section.
 - **Measure.** Paragraphs and lists stop at 36rem. Tables, figures, grids and code use the full column.
-- **Tables.** Open rows, flush with the text. On phones a table of three or more columns scrolls inside its own frame.
+- **Tables.** Open rows, flush with the text. A code name in the first column never breaks mid-word.
+- **Phone tables.** A code name gets its own line in a table of two or three columns. Wider tables scroll.
+- **Scroll hint.** A table, figure or diagram with more to the side fades out on that edge.
 - **Fact sheets.** A table with an empty header row loses the header, and its first column becomes the key.
 - **Captions.** Every `figcaption` is a muted sentence, left-aligned under its picture.
 - **Clips.** A still that links to an `.mp4` carries a Play label.
+- **Diagrams.** On phones a Mermaid diagram keeps a readable width and scrolls.
+- **Print.** Pages print in Day.
 
 ## Actions
 
@@ -71,7 +75,7 @@ The patterns need two Markdown extensions, `attr_list` and `md_in_html`.
 </div>
 ```
 
-`af-phases` groups a numbered sequence into phases, for a workflow at a glance. It is plain HTML: a name, an optional note and the steps.
+`af-phases` groups a numbered sequence into phases, for a workflow at a glance. It is plain HTML: a name, an optional note and the steps. On phones the phases stack.
 
 <div class="af-phases">
 <div class="af-phase"><b>Plan</b><small>Before any code</small><ol><li>Write the brief</li><li>Agree the checks</li></ol></div>
@@ -110,6 +114,21 @@ The patterns need two Markdown extensions, `attr_list` and `md_in_html`.
 </figure>
 </div>
 
+`af-figure--scroll` is for a wide drawing or a terminal still. On phones the picture keeps 28rem (`--af-figure-min`) and scrolls sideways, so its text stays readable.
+
+<figure class="af-figure af-figure--scroll" style="--af-figure-min: 44rem">
+<img src="../assets/diagrams/journey-dark.png#only-dark" alt="A ticket's journey through the four planes, drawn left to right" loading="lazy">
+<img src="../assets/diagrams/journey-light.png#only-light" alt="A ticket's journey through the four planes, drawn left to right" loading="lazy">
+<figcaption>A wide drawing. The caption stays put while the picture scrolls.</figcaption>
+</figure>
+
+```html
+<figure class="af-figure af-figure--scroll">
+<img src="journey.png" alt="…">
+<figcaption>One sentence.</figcaption>
+</figure>
+```
+
 `af-figure--bleed` lets a wide drawing run into the margin on a page that hides "On this page". `af-only-wide` and `af-only-narrow` show an element from 960px up, or only below it.
 
 ## Tables
@@ -118,12 +137,12 @@ Wrap a long reference table in `af-table--compact` for tighter rows.
 
 <div class="af-table--compact" markdown>
 
-| Class | Columns from 760px | Below 760px |
-| --- | --- | --- |
-| `af-tiles` | As many as fit | As many as fit |
-| `af-tiles--2` | Two | As many as fit |
-| `af-tiles--3` | Three | As many as fit |
-| `af-tiles--4` | Four, two until 1100px | As many as fit |
+| Class | Columns from 760px |
+| --- | --- |
+| `af-tiles` | As many as fit |
+| `af-tiles--2` | Two |
+| `af-tiles--3` | Three |
+| `af-tiles--4` | Four, two until 1100px |
 
 </div>
 
