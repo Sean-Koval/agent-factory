@@ -8,7 +8,7 @@ Suite 1.0 is hangar, Tower and flightdeck, each at a tagged version. The table i
 
 | Component | Last tag | 1.0 candidate | Airframe |
 | --- | --- | --- | --- |
-| hangar | v0.2.0 | v1.0.0-rc.1, cut in hangar#483 | theme-v18 in hangar#510 (main: theme-v16) |
+| hangar | v0.2.0 | v1.0.0-rc.1, cut in hangar#483 | theme-v18 on main (hangar#511) |
 | Tower | none | v1.0.0-rc.1 on main, not tagged | theme-v18 in tower#138 (main: theme-v16) |
 | flightdeck | none | v1.0.0-rc.1 on main, not tagged | theme-v18 in flightdeck#124 (main: theme-v16) |
 
