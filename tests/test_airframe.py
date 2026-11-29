@@ -416,6 +416,8 @@ class DocsSiteTests(unittest.TestCase):
         # previous / next titles wrap whole; a name in a first column is never cut; af-tools closes up to a heading
         self.assertRegex(css, r"\.md-footer__title \{[^}]*white-space: normal;")
         self.assertIn("@media (min-width: 600px) { .md-typeset table:not([class]) td:first-child code { word-break: normal; overflow-wrap: normal; } }", css)
+        # a table of four or more columns scrolls on phones, so its names stay whole at every width (theme-v21)
+        self.assertIn(".md-typeset table:not([class]):has(th:nth-child(4)):not(:is(.af-table--stack, .af-cards-table) table) td:first-child code { word-break: normal; overflow-wrap: normal; }", css)
         # name rows are opt-in from theme-v20: no rule lays a bare table out as a grid because a first cell holds code
         self.assertNotIn("td:first-child > code:first-child", css)
         self.assertIn(".md-typeset .af-table--names table:not([class]):has(thead th:not(:empty))", css)
