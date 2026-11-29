@@ -5,6 +5,18 @@ new `## theme-vN` heading. Merging it to `main` tags `theme-vN` and opens a sync
 each tool repo (hangar, flightdeck, ai-dlc, Tower), or prints the one-command sync when the
 workflow has no cross-repo token. Keep token names stable; list each token whose value changed.
 
+## theme-v21 · 2026-11-29
+
+One rule in `airframe-docs.css`; the other files carry the new release stamp, and so does `deck/index.html`. No
+token is added, renamed or removed, no token value changes, and no class is added, renamed or removed.
+
+- On phones a `code` name in the first column of a table of four or more columns never breaks mid-word. theme-v20
+  let a bare table's names break under 600px so a table of two or three columns fits the screen, but a table of
+  four or more columns scrolls in its frame there anyway, so breaking `harness_dig|est` bought nothing. 16 tables on
+  the hangar site and 3 on flightdeck showed it. `af-table--stack` and `af-cards-table` tables are left alone.
+- hangar and flightdeck each carried this rule in their own `product.css` after syncing theme-v20; it can be
+  deleted there.
+
 ## theme-v20 · 2026-11-29
 
 Phone name rows become opt-in. Only `airframe-docs.css` changes in substance; the other files carry the new release
