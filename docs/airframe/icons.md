@@ -14,12 +14,16 @@ Reference the sprite, `airframe-icons.svg`, which is vendored next to the CSS. E
 
 Or paste one file from [`airframe/icons/`](https://github.com/Sean-Koval/agent-factory/tree/main/airframe/icons) inline.
 
+<div class="af-table--names" markdown>
+
 | Class | Size | Use it |
 | --- | --- | --- |
 | `af-ic` | 16 px | The default, beside a label. |
 | `af-ic--14` | 14 px | In small buttons. |
 | `af-ic--20` | 20 px | In navigation and headers. |
 | `af-ic--24` | 24 px | In empty states. |
+
+</div>
 
 ## Rules
 

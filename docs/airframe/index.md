@@ -62,6 +62,8 @@ Load the two stylesheets, set the theme on `<html>` and build with the classes. 
 
 Every file is built into [`theme/`](https://github.com/Sean-Koval/agent-factory/tree/main/theme). A tool vendors the ones it needs at a tagged version and never edits them.
 
+<div class="af-table--names" markdown>
+
 | File | What it is | Who loads it |
 | --- | --- | --- |
 | `airframe.css` | Every token as `--af-<name>`, Night and Day. | Everything |
@@ -71,6 +73,8 @@ Every file is built into [`theme/`](https://github.com/Sean-Koval/agent-factory/
 | `airframe-docs.css` | Maps the docs theme (Zensical or Material) onto the tokens. | Docs sites |
 | `airframe-suite.html`, `airframe-footer.html` | The suite strip above the docs header and the shared footer, as template partials. | Docs sites |
 | `airframe-tokens.json` | Tokens resolved per theme, for scripts that draw diagrams, decks and charts. | Build scripts |
+
+</div>
 
 ## The docs sites
 

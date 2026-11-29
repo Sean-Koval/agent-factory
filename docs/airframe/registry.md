@@ -41,6 +41,8 @@ Swap `airframe` in any command above for one of these names.
 
 ### The system
 
+<div class="af-table--names" markdown>
+
 | Item | What it installs |
 | --- | --- |
 | `airframe` | The three files the tool repos vendor, under `airframe/`: tokens, `af-` classes and the icon sprite. For any web UI. |
@@ -49,11 +51,17 @@ Swap `airframe` in any command above for one of these names.
 | `airframe-docs` | The docs-site look, for a Material for MkDocs or Zensical site: `airframe-docs.css` into `docs/stylesheets/`, and the suite strip and footer partials into `overrides/partials/`. Wiring is in [the docs sites](index.md#the-docs-sites). |
 | `helpers` | `airframe/airframe.js`: the optional ES module with the markup helpers (`status`, `icon`, `meta`, `btn`, `avatar`, `obj`, `tag`) and the toast, confirm and drawer behaviours. No dependencies, no build step. |
 
+</div>
+
 ### For coding agents
+
+<div class="af-table--names" markdown>
 
 | Item | What it installs |
 | --- | --- |
 | `skill` | The Airframe skill, at `.claude/skills/airframe/` (Claude Code) and `.agents/skills/airframe/` (Codex): the rules, the classes and where each contract lives. |
+
+</div>
 
 ### Component contracts
 
@@ -69,9 +77,13 @@ Each of these installs one component's contract as `airframe/components/<Name>.m
 
 ### React
 
+<div class="af-table--names" markdown>
+
 | Item | What it installs |
 | --- | --- |
 | `react` | `src/components/airframe/{Button,Status,Card,Icon}.tsx`: thin wrappers that only compose `af-` classes. A prototype; the consoles are vanilla JS. |
+
+</div>
 
 ## How it is built
 

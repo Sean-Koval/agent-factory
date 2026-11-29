@@ -75,9 +75,9 @@
 .af-rule b { font-family: var(--af-font-display); font-stretch: var(--af-display-stretch); font-weight: 700; font-size: .78rem; color: var(--af-fg); }
 .af-rule span { color: var(--af-fg-muted); font-size: .7rem; line-height: 1.5; }
 .md-typeset table:not([class]) td:nth-child(-n+2) code { white-space: nowrap; }
-/* phones: a table of two or three columns gives its code name a line of its own (airframe-docs.css, theme-v19), so a
+/* phones: an af-table--names table gives its code name a line of its own (airframe-docs.css, theme-v20), so a
    long value in the second column wraps under it instead of running off the row */
-@media (max-width: 599px) { .md-typeset table:not([class]):not(:has(th:nth-child(4))) td:nth-child(2) code { white-space: normal; } }
+@media (max-width: 599px) { .md-typeset .af-table--names table:not([class]):not(:has(th:nth-child(4))) td:nth-child(2) code { white-space: normal; } }
 /* Tools page: the table becomes one card per tool on phones (KAN-154). The header row goes; each cell is labelled
    from its column, the name leads in the display face, and nothing is cut or squeezed to a word per line. The label
    sits beside the cell's text, which flows as one block, so a code span or a link stays in its sentence (as grid

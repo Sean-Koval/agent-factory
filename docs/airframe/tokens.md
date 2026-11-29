@@ -41,10 +41,18 @@ Text tokens meet 4.5:1 on `canvas`, `surface` and `raised` in both themes. `line
 
 Three families and one scale. The display face is for headlines, the sans for reading and labels, the mono for IDs, numbers and commands. The [Type](guide/type.md) page of the brand book has the rules.
 
+<div class="af-table--names" markdown>
+
 --8<-- "airframe-type.md"
+
+</div>
 
 ## Space, shape and layout
 
 Space sits on a 4px base. Controls, cards and sheets each have one radius. The [Layout](guide/layout.md) page says which to use where.
 
+<div class="af-table--names" markdown>
+
 --8<-- "airframe-shape.md"
+
+</div>
