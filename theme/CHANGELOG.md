@@ -5,6 +5,28 @@ new `## theme-vN` heading. Merging it to `main` tags `theme-vN` and opens a sync
 each tool repo (hangar, flightdeck, ai-dlc, Tower), or prints the one-command sync when the
 workflow has no cross-repo token. Keep token names stable; list each token whose value changed.
 
+## theme-v20 · 2026-11-29
+
+Phone name rows become opt-in. Only `airframe-docs.css` changes in substance; the other files carry the new release
+stamp, and so does `deck/index.html`. No token is added, renamed or removed and no token value changes. One class
+is added, `af-table--names`; none is renamed or removed.
+
+- theme-v19 gave every table of two or three columns with `code` in a first-column cell the phone "name rows"
+  layout (the name on its own line, the row's other cells under it). CSS cannot see the text around a `code`
+  element, so a prose table that only mentions a command in a first cell matched too: 51 tables on the hangar site,
+  among them its threat model, where a long middle column was squeezed beside a short third one.
+- The layout now applies only inside a wrapper, `<div class="af-table--names" markdown>`, which an author puts
+  around a table whose first column is a code name. It combines with `af-table--compact`. A table without the
+  wrapper lays out on phones as it did in theme-v18: two columns share the row, three or more scroll in their
+  frame under the scroll hint.
+- First-column code never breaks mid-word from 600px up, as in theme-v19. On phones that now holds only inside the
+  wrapper: in a bare table a whole name pushed the other columns off the screen, so there it may break again, as
+  before theme-v19.
+- A site that synced theme-v19 loses name rows on its tables when it syncs theme-v20, until it wraps the ones that
+  want them. A local rule that undid name rows for a prose table (ai-dlc's `dlc-table--plain`) can be deleted.
+- `suite.css`: the phone rule that lets a second-column code value wrap is scoped to the wrapper too, and the suite
+  site's own code-name tables (Airframe index, Tokens, Icons, Registry, Docs sites) carry it.
+
 ## theme-v19 · 2026-11-28
 
 The leftovers of the docs-site layer, so the three tool sites can delete the workarounds in their own `product.css`.

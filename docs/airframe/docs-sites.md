@@ -22,8 +22,8 @@ The patterns need two Markdown extensions, `attr_list` and `md_in_html`.
 - **Type.** One scale: the title, `##` with a rule above it, `###` in the body face, and labels below that.
 - **Lede.** The first paragraph under the title. An `af-eyebrow` span above the title names the section.
 - **Measure.** Paragraphs and lists stop at 36rem. Tables, figures, grids and code use the full column.
-- **Tables.** Open rows, flush with the text. A code name in the first column never breaks mid-word.
-- **Phone tables.** A code name gets its own line in a table of two or three columns. Wider tables scroll.
+- **Tables.** Open rows, flush with the text. From 600px a first-column code name never breaks mid-word.
+- **Phone tables.** Three or more columns scroll in their frame.
 - **Scroll hint.** A table, figure or diagram with more to the side fades out on that edge.
 - **Fact sheets.** A table with an empty header row loses the header, and its first column becomes the key.
 - **Captions.** Every `figcaption` is a muted sentence, left-aligned under its picture.
@@ -132,9 +132,9 @@ The patterns need two Markdown extensions, `attr_list` and `md_in_html`.
 
 ## Tables
 
-Wrap a long reference table in `af-table--compact` for tighter rows.
+Wrap a long reference table in `af-table--compact` for tighter rows. Add `af-table--names` and a first-column code name gets its own line on phones.
 
-<div class="af-table--compact" markdown>
+<div class="af-table--compact af-table--names" markdown>
 
 | Class | Columns from 760px |
 | --- | --- |

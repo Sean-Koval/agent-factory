@@ -415,7 +415,10 @@ class DocsSiteTests(unittest.TestCase):
         css = (self.THEME / "airframe-docs.css").read_text()
         # previous / next titles wrap whole; a name in a first column is never cut; af-tools closes up to a heading
         self.assertRegex(css, r"\.md-footer__title \{[^}]*white-space: normal;")
-        self.assertIn(".md-typeset table:not([class]) td:first-child code { word-break: normal; overflow-wrap: normal; }", css)
+        self.assertIn("@media (min-width: 600px) { .md-typeset table:not([class]) td:first-child code { word-break: normal; overflow-wrap: normal; } }", css)
+        # name rows are opt-in from theme-v20: no rule lays a bare table out as a grid because a first cell holds code
+        self.assertNotIn("td:first-child > code:first-child", css)
+        self.assertIn(".md-typeset .af-table--names table:not([class]):has(thead th:not(:empty))", css)
         self.assertIn("+ :is(.af-actions, .af-tiles, .af-tools, .af-steps, .af-phases, .af-next) { margin-top: 0; }", css)
         # the scrolling figure and the Mermaid frame are phone rules; the hint runs only where scroll timelines exist
         self.assertIn("@media (max-width: 599px) {\n  .md-typeset figure.af-figure--scroll { display: grid;", css)
