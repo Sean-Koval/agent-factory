@@ -17,16 +17,16 @@ New in the docs-site mapping (`airframe-docs.css`):
 - `.af-figure--scroll`: a wide drawing or a terminal still on phones. Under 600px the picture keeps 28rem
   (`--af-figure-min` on the figure sets another width) and the figure scrolls sideways; the caption stays in place.
   The picture is bare or inside a link, a paragraph or a `<picture>`; one picture, or one Night / Day pair, a figure.
-- The scroll hint: a table, an `af-figure--scroll` or a Mermaid diagram with more to the side fades out on that edge,
+- The scroll hint: a table, an `af-figure--scroll` or an `af-diagram--scroll` diagram with more to the side fades out on that edge,
   as the suite strip does, and the fade goes at that end. A scroll-driven animation sets it, so a frame that fits is
   untouched and a browser without scroll timelines (Firefox today) scrolls as before, with no fade. Two custom
   properties, `--af-fade-start` and `--af-fade-end`, are registered for it; they are not tokens.
 - Previous / next links (`navigation.footer`): each link takes half the row and its title wraps whole, where the
   theme cut it ("ADR 0001: Refocu…"). On phones the next title takes the row.
-- Mermaid on phones: the diagram is drawn in a closed shadow root, which no page rule reaches, so its frame keeps
-  28rem (`--af-diagram-min` on a wrapper sets another width) and scrolls under the hint. Node text is about 15px at
-  390px, where it was 9px. A page cannot read a diagram's own width, so a diagram narrower than the screen also
-  gets the 28rem frame and scrolls over empty space; wrap that one in `<div style="--af-diagram-min: 0px" markdown>`.
+- Mermaid on phones, opt-in: a diagram is drawn in a closed shadow root, which no page rule reaches, so only its
+  frame can be set. Inside `<div class="af-diagram--scroll" markdown>` the frame keeps 28rem (`--af-diagram-min` on
+  the wrapper sets another width) and scrolls under the hint; node text is then about 15px at 390px, where it was
+  9px. Without the wrapper a diagram fits the column whole, as before.
 
 Changed, each visible on a page that adds no class:
 

@@ -419,7 +419,8 @@ class DocsSiteTests(unittest.TestCase):
         self.assertIn("+ :is(.af-actions, .af-tiles, .af-tools, .af-steps, .af-phases, .af-next) { margin-top: 0; }", css)
         # the scrolling figure and the Mermaid frame are phone rules; the hint runs only where scroll timelines exist
         self.assertIn("@media (max-width: 599px) {\n  .md-typeset figure.af-figure--scroll { display: grid;", css)
-        self.assertIn(".md-typeset div.mermaid { display: grid; grid-template-columns: minmax(var(--af-diagram-min, 28rem), 1fr);", css)
+        self.assertNotIn("\n  .md-typeset div.mermaid {", css)  # opt-in only: a bare diagram fits the column
+        self.assertIn(".md-typeset .af-diagram--scroll div.mermaid { display: grid; grid-template-columns: minmax(var(--af-diagram-min, 28rem), 1fr);", css)
         self.assertIn("@supports (animation-timeline: scroll(self inline))", css)
         # a static tile is not a control
         self.assertIn(".af-tool:where(a, button):hover", css)

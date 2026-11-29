@@ -269,7 +269,7 @@ body { background: var(--af-canvas); }
   .md-typeset table:not([class]):has(thead th:not(:empty)):has(tbody td:first-child > code:first-child):not(:has(th:nth-child(4))):not(:is(.af-table--stack, .af-cards-table) table) th:first-child { border-bottom: 0; color: var(--af-fg-muted); }
 }
 
-/* the scroll hint (theme-v19): a table, an af-figure--scroll or a Mermaid diagram that has more to the side fades out
+/* the scroll hint (theme-v19): a table, an af-figure--scroll or an af-diagram--scroll diagram that has more to the side fades out
    on that edge, as the suite strip does, and the fade goes when that end is reached. A scroll-driven animation sets
    it, so it runs only while the frame overflows: a frame that fits is untouched, and a browser without scroll
    timelines scrolls as before, with no fade. A table and a diagram are masked; a figure takes two sticky strips
@@ -277,7 +277,7 @@ body { background: var(--af-canvas); }
 @property --af-fade-start { syntax: "<length>"; inherits: false; initial-value: 0px; }
 @property --af-fade-end { syntax: "<length>"; inherits: false; initial-value: 0px; }
 @supports (animation-timeline: scroll(self inline)) {
-  .md-typeset .md-typeset__scrollwrap, .md-typeset div.mermaid { animation: af-scroll-fade linear both; animation-timeline: scroll(self inline); }
+  .md-typeset .md-typeset__scrollwrap, .md-typeset .af-diagram--scroll div.mermaid { animation: af-scroll-fade linear both; animation-timeline: scroll(self inline); }
   @keyframes af-scroll-fade {
     from { --af-fade-start: 0px; --af-fade-end: 2.4rem; -webkit-mask-image: linear-gradient(to right, transparent, CanvasText var(--af-fade-start), CanvasText calc(100% - var(--af-fade-end)), transparent); mask-image: linear-gradient(to right, transparent, CanvasText var(--af-fade-start), CanvasText calc(100% - var(--af-fade-end)), transparent); }
     15%, 85% { --af-fade-start: 2.4rem; --af-fade-end: 2.4rem; }
@@ -528,8 +528,9 @@ body { background: var(--af-canvas); }
     .md-typeset figure.af-figure--scroll::before { left: 0; justify-self: start; background: linear-gradient(to left, transparent, var(--af-canvas)); animation-name: af-scroll-back; }
   }
   /* a Mermaid diagram is drawn inside a closed shadow root, so no rule reaches its text; its frame is all a page can
-     set. The diagram keeps 28rem (--af-diagram-min on a wrapper for another) and scrolls in its frame. */
-  .md-typeset div.mermaid { display: grid; grid-template-columns: minmax(var(--af-diagram-min, 28rem), 1fr); overflow-x: auto; overscroll-behavior-x: contain; }
+     set. It is opt-in: inside an af-diagram--scroll wrapper the diagram keeps 28rem (--af-diagram-min on the wrapper
+     for another) and scrolls in its frame. Without the wrapper a diagram fits the column whole, as before. */
+  .md-typeset .af-diagram--scroll div.mermaid { display: grid; grid-template-columns: minmax(var(--af-diagram-min, 28rem), 1fr); overflow-x: auto; overscroll-behavior-x: contain; }
 }
 @media (min-width: 1400px) { .md-main:has(.md-sidebar--secondary[hidden]) .md-typeset figure.af-figure--bleed { width: calc(100% + 4rem); max-width: none; margin-right: -4rem; } }
 
@@ -564,7 +565,7 @@ body { background: var(--af-canvas); }
   .md-typeset figure, .md-typeset table:not([class]) tr { break-inside: avoid; }
   .md-typeset .af-tile, .md-typeset .af-phase, .md-typeset .af-steps > ol > li, .md-typeset .af-next > ul > li { break-inside: avoid; }
   .md-typeset figure.af-figure--scroll::before, .md-typeset figure.af-figure--scroll::after, .md-typeset .md-code__nav { display: none !important; }
-  .md-typeset .md-typeset__scrollwrap, .md-typeset div.mermaid { animation: none !important; }
+  .md-typeset .md-typeset__scrollwrap, .md-typeset .af-diagram--scroll div.mermaid { animation: none !important; }
 }
 
 /* Windows Contrast Themes: colors are replaced and box-shadows dropped, so every marker and edge that was a

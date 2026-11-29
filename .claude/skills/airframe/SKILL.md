@@ -124,8 +124,8 @@ examples: https://sean-koval.github.io/agent-factory/airframe/docs-sites/
 
 Tables need no class for these (theme-v19): a `code` name in the first column never breaks mid-word; on phones a
 table of two or three columns with code names gives each name its own line above its row, and a wider table scrolls
-in its frame with a fade on the edge that has more. A Mermaid diagram keeps 28rem and scrolls the same way on phones (wrap a small one in
-`<div style="--af-diagram-min: 0px" markdown>`), and a page prints in Day. Do not add local no-break, scroll or previous / next footer rules to a site.
+in its frame with a fade on the edge that has more. A page prints in Day. A Mermaid diagram fits the column unless it is wrapped in
+`<div class="af-diagram--scroll" markdown>`: then it keeps 28rem (`--af-diagram-min`) and scrolls the same way on phones. Do not add local no-break, scroll or previous / next footer rules to a site.
 
 A table with an empty header row (`| | |`) is a fact sheet: no header, a key column. Admonitions are grey unless a
 person must act: `!!! warning` is the approval role, `!!! danger` / `failure` the failed role. Long markup or lists go

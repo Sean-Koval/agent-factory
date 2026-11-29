@@ -28,7 +28,6 @@ The patterns need two Markdown extensions, `attr_list` and `md_in_html`.
 - **Fact sheets.** A table with an empty header row loses the header, and its first column becomes the key.
 - **Captions.** Every `figcaption` is a muted sentence, left-aligned under its picture.
 - **Clips.** A still that links to an `.mp4` carries a Play label.
-- **Diagrams.** On phones a Mermaid diagram keeps a readable width and scrolls.
 - **Print.** Pages print in Day.
 
 ## Actions
@@ -114,7 +113,7 @@ The patterns need two Markdown extensions, `attr_list` and `md_in_html`.
 </figure>
 </div>
 
-`af-figure--scroll` is for a wide drawing or a terminal still. On phones the picture keeps 28rem (`--af-figure-min`) and scrolls sideways, so its text stays readable.
+`af-figure--scroll` is for a wide drawing or a terminal still. On phones the picture keeps 28rem (`--af-figure-min`) and scrolls sideways, so its text stays readable. A wide Mermaid diagram does the same inside `<div class="af-diagram--scroll" markdown>`.
 
 <figure class="af-figure af-figure--scroll" style="--af-figure-min: 44rem">
 <img src="../assets/diagrams/journey-dark.png#only-dark" alt="A ticket's journey through the four planes, drawn left to right" loading="lazy">
