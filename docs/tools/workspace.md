@@ -13,7 +13,7 @@ One decision point for risky actions: rules, human approvals, signed receipts.
 </figure>
 
 !!! note "Status"
-    The decision API, signed events, attestation receipts and passports for `/mcp` are shipped; hangar's wiring and a deployment beside it are next. See the [roadmap](../roadmap.md).
+    The decision API, signed events, attestation receipts and passports for `/mcp` are shipped; hangar's wiring and a deployment beside it are next. See [P2 on the roadmap](../roadmap.md#p2-adopt-and-capture).
 
 ## What Tower owns
 

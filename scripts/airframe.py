@@ -34,6 +34,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import os
 import re
 import shutil
 import sys
@@ -83,6 +84,7 @@ VAR_USE = re.compile(r"var\(\s*(--[A-Za-z0-9_-]+)\s*([,)])")
 VAR_DEF = re.compile(r"(?<![\w-])(--[A-Za-z0-9_-]+)\s*:")
 COMMENT = re.compile(r"/\*.*?\*/", re.S)
 HTML_COMMENT = re.compile(r"<!--.*?-->", re.S)
+ICON_COUNT = re.compile(r"\b(\d+) (?:stroke )?(?:glyphs|icons|files)\b")
 
 
 # ---------------------------------------------------------------- tokens
@@ -177,6 +179,11 @@ def tokens_css(tokens: dict) -> str:
     lines.append("}")
     lines.append("")
     block(LIGHT_SCOPE, light_decls)
+    lines.append("")
+    lines.append("/* print: ink on paper. A page printed from Night takes the Day values, in every scope. */")
+    lines.append("@media print {")
+    block(DARK_SCOPE, light_decls, indent="  ")
+    lines.append("}")
     lines.append("")
     block(":root", [f"{PREFIX}{n}: {v};" for n, v in plain_tokens(tokens)])
     lines.append("")
@@ -499,6 +506,14 @@ def problems() -> list[str]:
         for lit in color_literals(path.read_text()):
             found.append(f"{path.relative_to(ROOT)}: color literal {lit}; use an Airframe token (var(--af-<name>))")
 
+    # every page that states the size of the icon set states the real one (icons.json is the set)
+    n_icons = len(json.loads((SRC / "icons" / "icons.json").read_text()))
+    for path in (SRC / "components" / "Icons" / "preview.html", SRC / "components" / "Icons" / "README.md",
+                 SRC / "icons" / "README.md", SRC / "README.md", ROOT / "docs" / "airframe" / "icons.md"):
+        for m in ICON_COUNT.finditer(path.read_text() if path.exists() else ""):
+            if int(m.group(1)) != n_icons:
+                found.append(f"{path.relative_to(ROOT)}: says {m.group(0)!r}; airframe/icons/icons.json has {n_icons}")
+
     found += registry_problems()
 
     # every var(--af-...) the theme files and previews use must be a token, an alias or a local variable
@@ -629,25 +644,33 @@ GALLERY_CSS = """<style>
 [data-afg-embed] .afg-bar,[data-afg-embed] .afg-spacer{display:none}
 [data-afg-embed],[data-afg-embed] body{overflow:hidden}
 .afg-page{max-width:var(--af-container-max);margin:0 auto;padding:var(--af-space-48) var(--af-space-32) var(--af-space-64)}
-.afg-head{display:flex;flex-direction:column;gap:var(--af-space-12);margin-bottom:var(--af-space-40)}
+.afg-head{display:flex;flex-direction:column;gap:var(--af-space-12);margin-bottom:var(--af-space-12)}
 .afg-head h1{font-size:48px;line-height:1.02}
 .afg-head p{margin:0;max-width:62ch;color:var(--af-fg-muted)}
 .afg-head p a{color:var(--af-fg);text-decoration-color:var(--af-brand-line);text-underline-offset:.2em}
 .afg-row{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--af-space-16)}
-.afg-jump{display:flex;flex-wrap:wrap;gap:var(--af-space-4) var(--af-space-16);margin-top:var(--af-space-8)}
+.afg-jump{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:var(--af-space-4) var(--af-space-16);margin:0 0 var(--af-space-32);padding:var(--af-space-8) 0;background:var(--af-canvas);border-bottom:1px solid var(--af-line-subtle)}
 .afg-jump a{color:var(--af-fg-muted);text-decoration:none;padding:var(--af-space-4) 0;border-bottom:2px solid transparent}
 .afg-jump a:hover{color:var(--af-fg);border-bottom-color:var(--af-fg)}
-.afg-group{margin-bottom:var(--af-space-28);scroll-margin-top:var(--af-space-16)}
+.afg-group{margin-bottom:var(--af-space-40);scroll-margin-top:var(--af-space-64)}
 .afg-group h2{margin:0 0 var(--af-space-12)}
-.afg-list{list-style:none;margin:0;padding:0;background:var(--af-raised);border-radius:var(--af-radius-card)}
-.afg-item{display:grid;grid-template-columns:minmax(140px,200px) minmax(0,1fr) auto;align-items:center;gap:var(--af-space-16);min-height:var(--af-row-h);padding:var(--af-space-4) var(--af-space-16);border-top:1px solid var(--af-line-subtle)}
-.afg-item:first-child{border-top:0}
-.afg-item__name{font-family:var(--af-font-mono);font-weight:500;font-size:13px;color:var(--af-fg);text-decoration:none}
-.afg-item__name:hover{color:var(--af-brand-text)}
-.afg-item__sub{font-size:13px;line-height:1.4;color:var(--af-fg-muted);min-width:0;overflow-wrap:anywhere}
-.afg-item__go{display:flex;gap:var(--af-space-4)}
-.afg-item__go .af-btn{text-decoration:none}
-@media (max-width:760px){.afg-page{padding:var(--af-space-32) var(--af-space-16)}.afg-item{grid-template-columns:minmax(0,1fr) auto}.afg-item__sub{grid-column:1/-1}.afg-item__go{grid-row:1;grid-column:2}}
+.afg-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:var(--af-space-12)}
+.afg-item{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--af-raised);border-radius:var(--af-radius-card);overflow:hidden}
+.afg-item:hover{background:var(--af-selected)}
+.afg-item:focus-within{outline:2px solid var(--af-focus);outline-offset:2px}
+.afg-item__pic{display:block;aspect-ratio:16/10;background:var(--af-canvas);border-bottom:1px solid var(--af-line-subtle);overflow:hidden}
+.afg-item__pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+[data-theme="light"] .afg-item__pic img[data-afg-pic="dark"],[data-theme="dark"] .afg-item__pic img[data-afg-pic="light"]{display:none}
+.afg-item__body{display:flex;flex-direction:column;gap:var(--af-space-4);padding:var(--af-space-12);flex:1}
+.afg-item__name{font-family:var(--af-font-display);font-stretch:var(--af-display-stretch);font-weight:700;font-size:15px;color:var(--af-fg);text-decoration:none;outline:none}
+.afg-item__name::after{content:"";position:absolute;inset:0}
+.afg-item__sub{font-size:12px;line-height:1.45;color:var(--af-fg-muted);min-width:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.afg-item__go a{text-decoration:none}
+.afg-item__go{position:relative;z-index:1;display:flex;gap:var(--af-space-4);margin:auto 0 0 calc(var(--af-space-8) * -1);padding-top:var(--af-space-4)}
+@media (max-width:760px){.afg-page{padding:var(--af-space-32) var(--af-space-16)}.afg-head h1{font-size:34px}.afg-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--af-space-8)}.afg-item__body{padding:var(--af-space-8)}}
+@media (max-width:420px){.afg-item__sub{-webkit-line-clamp:2}}
+@media (forced-colors:active){.afg-item{border:1px solid CanvasText}.afg-jump{border-bottom-color:CanvasText}}
+@media print{.afg-jump{position:static}.afg-bar,.afg-seg{display:none}}
 </style>"""
 
 
@@ -688,15 +711,32 @@ def gallery(dest: Path) -> int:
                f'<a href="index.html">All components</a><span title="{html.escape(it["subtitle"])}">{it["name"]}</span>'
                f'{THEME_SWITCH}</nav>')
         (dest / f"{it['name']}.html").write_text(_page(f"{it['name']} · Airframe", p["head"], p["body"] + "\n" + bar, p["attrs"]))
+    # the thumbnails captures.py shoots for the Components page: linked in place when the gallery is built into the
+    # docs tree, copied beside it otherwise, so the index stands alone wherever it is served
+    in_docs = (ROOT / "docs") in dest.resolve().parents
+    thumbs = Path(os.path.relpath(THUMBS, dest.resolve())).as_posix() if in_docs else "thumbs"
+    if not in_docs and THUMBS.is_dir():
+        shutil.copytree(THUMBS, dest / "thumbs")
+
+    def pic(name: str) -> str:
+        shots = [(t, f) for t, f in (("dark", f"{name}.png"), ("light", f"{name}-day.png")) if (THUMBS / f).exists()]
+        if not shots:
+            return ""
+        only = len(shots) == 1
+        return '<span class="afg-item__pic">' + "".join(f'<img src="{thumbs}/{f}" alt="" loading="lazy" width="800" height="500"'
+                       + ("" if only else f' data-afg-pic="{t}"') + ">" for t, f in shots) + "</span>"
+
     sections, jumps = [], []
     slug = lambda g: re.sub(r"[^a-z0-9]+", "-", g.lower()).strip("-")  # noqa: E731
     for group in dict.fromkeys(i["group"] for i in items):
-        # one line per component: the name, what it is, and both themes; the long summary is the row's title
+        # one card per component: its thumbnail in the page's theme, the name, what it is, and both themes; the long
+        # summary is the card's title
         rows = "\n".join(
-            f'<li class="afg-item" title="{html.escape(i["summary"])}"><a class="afg-item__name" href="{i["name"]}.html">{i["name"]}</a>'
+            f'<li class="afg-item" title="{html.escape(i["summary"])}">{pic(i["name"])}'
+            f'<span class="afg-item__body"><a class="afg-item__name" href="{i["name"]}.html">{i["name"]}</a>'
             f'<span class="afg-item__sub">{html.escape(i["subtitle"])}</span>'
             f'<span class="afg-item__go"><a class="af-btn af-btn--ghost af-btn--sm" href="{i["name"]}.html?theme=dark">Night</a>'
-            f'<a class="af-btn af-btn--ghost af-btn--sm" href="{i["name"]}.html?theme=light">Day</a></span></li>'
+            f'<a class="af-btn af-btn--ghost af-btn--sm" href="{i["name"]}.html?theme=light">Day</a></span></span></li>'
             for i in items if i["group"] == group)
         count = sum(1 for i in items if i["group"] == group)
         sections.append(f'<section class="afg-group" id="{slug(group)}"><h2 class="af-lbl">{group}<span class="af-lbl__sub">{count}</span></h2>'
@@ -708,10 +748,11 @@ def gallery(dest: Path) -> int:
 <header class="afg-head">
 <div class="afg-row"><span class="af-lbl">Airframe<span class="af-lbl__sub">Component gallery</span></span>{THEME_SWITCH}</div>
 <h1 class="af-display">Every part, both themes.</h1>
-<p>{n} components built from <code>theme/airframe-components.css</code> on <code>theme/airframe.css</code>. Each one is rendered from its
-<code>airframe/components/&lt;Name&gt;/preview.html</code>; its README next to it says when to use it. Back to <a href="../">the Airframe docs</a>.</p>
-{jump}
+<p>{n} components in {len(sections)} groups, built from <code>theme/airframe-components.css</code> on <code>theme/airframe.css</code>. A card opens
+the live preview, rendered from <code>airframe/components/&lt;Name&gt;/preview.html</code>; the README next to it says when to use the part.
+Back to <a href="../">the Airframe docs</a>.</p>
 </header>
+{jump}
 {''.join(sections)}
 </main>"""
     (dest / "index.html").write_text(_page("Airframe component gallery", "", body))

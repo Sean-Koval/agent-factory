@@ -5,6 +5,67 @@ new `## theme-vN` heading. Merging it to `main` tags `theme-vN` and opens a sync
 each tool repo (hangar, flightdeck, ai-dlc, Tower), or prints the one-command sync when the
 workflow has no cross-repo token. Keep token names stable; list each token whose value changed.
 
+## theme-v19 · 2026-11-28
+
+The leftovers of the docs-site layer, so the three tool sites can delete the workarounds in their own `product.css`.
+`airframe-docs.css` changes in substance and `airframe.css` gains one print block; the other files carry the new
+release stamp, and so does `deck/index.html`. No token is added, renamed or removed, no token value changes, and no
+class is renamed or removed. A site's own copy of a rule that moved here keeps working beside it and can be deleted.
+
+New in the docs-site mapping (`airframe-docs.css`):
+
+- `.af-figure--scroll`: a wide drawing or a terminal still on phones. Under 600px the picture keeps 28rem
+  (`--af-figure-min` on the figure sets another width) and the figure scrolls sideways; the caption stays in place.
+  The picture is bare or inside a link, a paragraph or a `<picture>`; one picture, or one Night / Day pair, a figure.
+- The scroll hint: a table, an `af-figure--scroll` or an `af-diagram--scroll` diagram with more to the side fades out on that edge,
+  as the suite strip does, and the fade goes at that end. A scroll-driven animation sets it, so a frame that fits is
+  untouched and a browser without scroll timelines (Firefox today) scrolls as before, with no fade. Two custom
+  properties, `--af-fade-start` and `--af-fade-end`, are registered for it; they are not tokens.
+- Previous / next links (`navigation.footer`): each link takes half the row and its title wraps whole, where the
+  theme cut it ("ADR 0001: Refocu…"). On phones the next title takes the row.
+- Mermaid on phones, opt-in: a diagram is drawn in a closed shadow root, which no page rule reaches, so only its
+  frame can be set. Inside `<div class="af-diagram--scroll" markdown>` the frame keeps 28rem (`--af-diagram-min` on
+  the wrapper sets another width) and scrolls under the hint; node text is then about 15px at 390px, where it was
+  9px. Without the wrapper a diagram fits the column whole, as before.
+
+Changed, each visible on a page that adds no class:
+
+- A `code` name in a table's first column never breaks mid-word, at any width (`word-break: normal`). It breaks at a
+  space or a hyphen and the column takes the width that needs.
+- Phones, name rows: in a table of two or three columns whose first column is code, each name takes a line of its
+  own and the row's other cells sit under it in their columns, so the table fits the screen and does not scroll. The
+  first header cell names the rows on its own line. A table of four or more columns still scrolls, its names whole.
+  Fact sheets, `af-table--stack` and `af-cards-table` keep their phone layouts. These tables are laid out as a grid
+  on phones, which some screen readers no longer announce as a table.
+- A pattern after a heading: `.af-tools` joins the list that closes up to it, and an `af-table--compact` or
+  `af-table--stack` wrapper closes up as a bare table does.
+- `.af-phases` stacks one phase a row under 600px (three phases sat two and one).
+- Copy button: in a block that scrolls sideways, the first line fades into the terminal ground before the button and
+  nothing shows between the button and the block's edge, until the block is scrolled to its end. The block's own
+  scroll timeline drives it, so a block whose lines fit is untouched, and so is a browser without scroll timelines.
+- `.af-tool` lights on hover only when it is a link or a button; a static `div.af-tool` does not. `.af-tile` already
+  behaved so.
+- Print: the scroll hints and the copy button are left out.
+
+Tokens file (`airframe.css`):
+
+- Print uses the Day values: an `@media print` block gives `:root`, `[data-theme="dark"]` and
+  `[data-md-color-scheme="slate"]` the Day value of every themed token, so a page printed from Night is ink on
+  paper. It applies to every consumer of `airframe.css`, the consoles included. Screen rendering is unchanged.
+
+Suite site only (`suite.css`, not synced to the tool repos): on phones a code value in the second column of a two-
+or three-column table wraps, so it stays inside its name row.
+
+Not changed: a fenced code block is the dark terminal in Day too, inside a list or not (`terminal-bg` has one value
+in both themes, by design).
+
+What a tool repo can delete after syncing:
+
+- hangar: the `td:first-child code` no-break rule and `h2 + .af-tools`.
+- flightdeck: the `td:first-child code { white-space: nowrap }` rule, and the `svg.fd-d` / `fd-term` scroll block
+  once those figures carry `af-figure--scroll`.
+- ai-dlc: the four `.md-footer__*` rules and their phone block.
+
 ## theme-v18 · 2026-11-18
 
 The docs sites get the page patterns an author composes from Markdown, on top of theme-v17's type, tables and
